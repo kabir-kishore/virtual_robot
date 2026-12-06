@@ -10,7 +10,8 @@ public class KK_Dead_Zones extends LinearOpMode {
     @Override
 
     public void runOpMode(){
-
+        String modes = "slow";
+        double maxSpeed = 0.6;
         double stick = 0.01;
         double deadZone = 0.05;
         double power = stick;
@@ -21,8 +22,27 @@ public class KK_Dead_Zones extends LinearOpMode {
 
         }
 
+        switch(modes){
+
+            case "SLOW":
+
+                maxSpeed = 0.3;
+
+                break;
+
+            case "TURBO":
+
+                maxSpeed = 1.0;
+
+                break;
+
+
+        }
+
         telemetry.addData("Stick", stick);
         telemetry.addData("Power", power);
+        telemetry.addData("Mode", modes);
+        telemetry.addData("Maximum Power", maxSpeed);
         telemetry.update();
 
         waitForStart();
